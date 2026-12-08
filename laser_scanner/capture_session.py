@@ -29,14 +29,15 @@ def _wait_for_object_placement(capture: cv2.VideoCapture, window_name: str) -> N
         is_ok, frame = capture.read()
         if not is_ok:
             raise RuntimeError("Потерян видеопоток с камеры во время ожидания предмета.")
+        frame = cv2.flip(frame, 0)
 
         preview = frame.copy()
-        frame_width = preview.shape[1]
-        cv2.rectangle(preview, (10, 10), (frame_width - 10, 72), (20, 20, 20), -1)
+        frame_height, frame_width = preview.shape[:2]
+        # cv2.rectangle(preview, (10, 10), (frame_width - 10, 72), (20, 20, 20), -1)
         cv2.putText(
             preview,
             "Place object on platform | SPACE / ENTER: start scan cycle",
-            (20, 38),
+            (20, frame_height - 38),
             cv2.FONT_HERSHEY_SIMPLEX,
             0.68,
             (0, 255, 0),
@@ -45,7 +46,7 @@ def _wait_for_object_placement(capture: cv2.VideoCapture, window_name: str) -> N
         cv2.putText(
             preview,
             "C: camera settings | Q / ESC: cancel",
-            (20, 62),
+            (20, frame_height - 62),
             cv2.FONT_HERSHEY_SIMPLEX,
             0.55,
             (220, 220, 220),
@@ -116,6 +117,7 @@ def record_scan_sequence(
                 frame_ok, frame = capture.read()
                 if not frame_ok:
                     raise RuntimeError("Ошибка чтения кадра во время записи видео.")
+                frame = cv2.flip(frame, 0)
                 writer.write(frame)
                 written_frames[0] += 1
 
@@ -127,7 +129,7 @@ def record_scan_sequence(
                     f"Laser sweeping... | Frames: {written_frames[0]} (ESC: abort)"
                 )
                 cv2.putText(
-                    display, status_text, (44, 32), cv2.FONT_HERSHEY_SIMPLEX, 0.65, (0, 0, 255), 2
+                    display, status_text, (44, frame_height - 32), cv2.FONT_HERSHEY_SIMPLEX, 0.65, (0, 0, 255), 2
                 )
                 cv2.imshow(window_name, display)
 
@@ -161,6 +163,7 @@ def record_scan_sequence(
                     frame_ok, frame = capture.read()
                     if not frame_ok:
                         return True
+                    frame = cv2.flip(frame, 0)
                     display = frame.copy()
                     cv2.rectangle(display, (0, 0), (frame_width, 48), (15, 15, 15), -1)
                     status_text = (
@@ -169,7 +172,7 @@ def record_scan_sequence(
                     cv2.putText(
                         display,
                         status_text,
-                        (18, 32),
+                        (18, frame_height - 32),
                         cv2.FONT_HERSHEY_SIMPLEX,
                         0.65,
                         (0, 255, 255),

@@ -40,18 +40,19 @@ def capture_empty_frame_from_camera(camera_index: int = 0, use_dshow: bool = Tru
             capture.release()
             cv2.destroyWindow(window_name)
             raise RuntimeError("Не удалось получить кадр с камеры.")
+        frame = cv2.flip(frame, 0)
 
         display = frame.copy()
         frame_width = display.shape[1]
-        cv2.rectangle(display, (10, 10), (frame_width - 10, 62), (20, 20, 20), -1)
+        # cv2.rectangle(display, (10, 10), (frame_width - 10, 62), (20, 20, 20), -1)
         cv2.putText(
             display,
             "Empty boards preview | SPACE / ENTER: capture | Q / ESC: cancel",
             (20, 44),
             cv2.FONT_HERSHEY_SIMPLEX,
-            0.7,
-            (0, 255, 255),
-            2,
+            0.4,
+            (0, 0, 255),
+            1,
         )
         cv2.imshow(window_name, display)
 
@@ -285,7 +286,7 @@ def draw_rotation_axis_on_image(
         (int(mid_point[0]) + 8, int(mid_point[1])),
         cv2.FONT_HERSHEY_SIMPLEX,
         0.65,
-        (0, 255, 255),
+        (0, 0, 255),
         2,
     )
 

@@ -6,7 +6,7 @@ Servo laserServo;
 const int PLATFORM_SERVO_PIN = 9;
 const int LASER_SERVO_PIN = 11;
 
-const int STOP_PULSE_INITIAL = 1466;
+const int STOP_PULSE_INITIAL = 1456;
 const int STOP_PULSE_AFTER_MOVE = 1456;
 const int SPEED_OFFSET = 30;
 const int FORWARD_PULSE = STOP_PULSE_INITIAL + SPEED_OFFSET;
@@ -14,9 +14,9 @@ const unsigned long PLATFORM_RUN_TIME_MS = 500;
 
 const int LASER_ANGLE_START = 0;
 const int LASER_ANGLE_END = 40;
-const int LASER_STEP_DELAY_MS = 70;
+const int LASER_STEP_DELAY_MS = 240;
 
-const unsigned long HOLD_TIME_MS = 500;
+const unsigned long HOLD_TIME_MS = 1200;
 
 void sweepLaserBackAndForth() {
   for (int angle = LASER_ANGLE_START; angle <= LASER_ANGLE_END; angle++) {

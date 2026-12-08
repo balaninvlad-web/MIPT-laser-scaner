@@ -18,13 +18,13 @@ class ScannerConfig:
     serial_handshake_timeout_sec: float = 8.0
     laser_sweep_timeout_sec: float = 25.0
     platform_rotate_timeout_sec: float = 10.0
-    num_scans: int = 7
+    num_scans: int = 8
 
     # Геометрия досок и оси вращения
     square_size_mm: float = 25.0
     auto_fit_orthogonal_focal: bool = True
     platform_axis_distance_mm: float = 87
-    rotation_angle_step_deg: float = 70
+    rotation_angle_step_deg: float = 60
     rotation_sign: int = 1                    
 
     # Статический фон видео (подавление красного клея и неподвижного шума)

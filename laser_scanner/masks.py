@@ -41,7 +41,7 @@ def draw_single_polygon_mask(
             cv2.circle(canvas, point, 6, (255, 255, 255), 1)
 
         frame_width = canvas.shape[1]
-        cv2.rectangle(canvas, (10, 10), (frame_width - 10, 85), (20, 20, 20), -1)
+        # cv2.rectangle(canvas, (10, 10), (frame_width - 10, 85), (20, 20, 20), -1)
         cv2.putText(canvas, title, (20, 38), cv2.FONT_HERSHEY_SIMPLEX, 0.75, color_bgr, 2)
         cv2.putText(
             canvas,
@@ -108,14 +108,14 @@ def get_or_create_wall_masks(
                 frame_width,
             ):
                 preview = draw_wall_contours(empty_preview, saved_left, saved_right)
-                cv2.rectangle(preview, (10, 10), (frame_width - 10, 62), (20, 20, 20), -1)
+                # cv2.rectangle(preview, (10, 10), (frame_width - 10, 62), (20, 20, 20), -1)
                 cv2.putText(
                     preview,
                     "Saved board masks found | ENTER/SPACE: use saved | R: redraw boards",
-                    (20, 44),
+                    (20, frame_height - 44),
                     cv2.FONT_HERSHEY_SIMPLEX,
                     0.68,
-                    (0, 255, 255),
+                    (0, 0, 255),
                     2,
                 )
 
@@ -193,14 +193,14 @@ def get_or_create_object_mask(
                 )
                 cv2.drawContours(preview, contours_obj, -1, (0, 255, 0), 2)
 
-                cv2.rectangle(preview, (10, 10), (frame_width - 10, 62), (20, 20, 20), -1)
+                # cv2.rectangle(preview, (10, 10), (frame_width - 10, 62), (20, 20, 20), -1)
                 cv2.putText(
                     preview,
                     "Saved object mask found | ENTER/SPACE: use saved | R: redraw object area",
-                    (20, 44),
+                    (20, frame_height - 44),
                     cv2.FONT_HERSHEY_SIMPLEX,
                     0.68,
-                    (0, 255, 0),
+                    (0, 0, 255),
                     2,
                 )
 
