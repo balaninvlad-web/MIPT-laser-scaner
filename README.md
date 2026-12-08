@@ -59,7 +59,7 @@ git clone https://github.com/balaninvlad-web/MIPT-laser-scaner/
 cd MIPT-laser-scaner
 
 # 2. Установка зависимостей
-pip install opencv-python numpy RPi.GPIO open3d
+pip install -r requirements.txt
 
 # 3. Запуск калибровки и сканирования
 python3 laser_scanner/main.py
